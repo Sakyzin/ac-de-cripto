@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Cofre{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="topo">
+        <div class="topo-marca">
+            <span class="topo-icone">&#128274;</span>
+            <span>cofre<span class="topo-marca-destaque">.sys</span></span>
+        </div>
+        {% if session.get('nome_usuario') %}
+        <div class="topo-usuario">
+            <span>{{ session['nome_usuario'] }}</span>
+            <a href="{{ url_for('logout') }}" class="topo-sair">sair</a>
+        </div>
+        {% endif %}
+    </nav>
+
+    <main class="conteudo">
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, texto in mensagens %}
+                    <div class="aviso aviso-{{ categoria }}">{{ texto }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        Projeto de Cibersegurança &mdash; Colégio FECAP
+    </footer>
+
+</body>
+</html>
